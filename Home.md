@@ -39,4 +39,7 @@ prometheus-node-exporter:
         replacement: $1
         action: replace
 ```
-after that 
+after that you can join metrics from node-exporter and kube-state-metrics like so:
+```promql
+sum (node_memory_MemAvailable_bytes/1024/1024/1024 * on(node)  group_left(<label from kube_node_labels>) kube_node_labels) by (<label from kube_node_labels>)
+```
