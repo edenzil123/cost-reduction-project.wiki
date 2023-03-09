@@ -16,3 +16,27 @@ kube-state-metrics:
 
 you can also define specific labels to scrape and not all with * like i did.
 
+
+
+## make node-exporter to add a label of the nodename and node > with relabeling.
+
+add to the main values.yaml the next block:
+```yaml
+prometheus-node-exporter:
+  prometheus:
+    monitor:
+      relabelings: 
+      - sourceLabels: [__meta_kubernetes_pod_node_name]
+        separator: ;
+        regex: ^(.*)$
+        targetLabel: nodename
+        replacement: $1
+        action: replace
+      - sourceLabels: [__meta_kubernetes_pod_node_name]
+        separator: ;
+        regex: ^(.*)$
+        targetLabel: node
+        replacement: $1
+        action: replace
+```
+after that 
