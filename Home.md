@@ -43,3 +43,6 @@ after that you can join metrics from node-exporter and kube-state-metrics like s
 ```promql
 sum (node_memory_MemAvailable_bytes/1024/1024/1024 * on(node)  group_left(<label from kube_node_labels>) kube_node_labels) by (<label from kube_node_labels>)
 ```
+```promql
+sum (node_memory_MemAvailable_bytes/1024/1024/1024 * on(node)  group_left(label_karpenter_sh_provisioner_name, label_eks_amazonaws_com_nodegroup) kube_node_labels) by (label_karpenter_sh_provisioner_name, label_eks_amazonaws_com_nodegroup) 
+```
