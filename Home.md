@@ -7,7 +7,7 @@ if you look at the values.yaml file of kube-state-metrics you will see the  metr
 with him you can set the container to scrape pod, node and namespaces labels. by default it takes none.
 
 so for best practice add this block to the main values.yaml:
-``
+``yaml
 kube-state-metrics:
   metricLabelsAllowlist: 
      - nodes=[*]
