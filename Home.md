@@ -13,5 +13,6 @@ kube-state-metrics:
   metricLabelsAllowlist: 
      - nodes=[*]
 ``
+
 you can also define specific labels to scrape and not all with * like i did.
 
